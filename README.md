@@ -16,6 +16,19 @@ Mở [Thiên Bàn trên máy](http://127.0.0.1:8787). Có thể đổi cổng b�
 python -m unittest discover -s tests -v
 ```
 
+## Triển khai
+
+Bản công khai chạy tại [thienban.thichtuhoc.com](https://thienban.thichtuhoc.com/). Trên máy chủ Windows, cài Waitress trong môi trường ảo của dự án và dùng PM2 để chạy ứng dụng:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-production.txt
+pm2 startOrRestart ecosystem.config.cjs --only thienban
+pm2 save
+```
+
+Waitress nghe ở `127.0.0.1:8790`. Bộ định tuyến dùng chung trong `Tools.GeoData` xử lý HTTPS và chuyển tiếp yêu cầu cho tên miền Thiên Bàn.
+
 ## Quy ước tính lá số
 
 - Nhập năm 1900–2099 theo loại lịch đã chọn. Quy đổi theo múi giờ UTC+7 cố định.
