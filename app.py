@@ -15,9 +15,18 @@ ASSETS = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/reading.js": ("reading.js", "text/javascript; charset=utf-8"),
+    "/visual.js": ("visual.js", "text/javascript; charset=utf-8"),
+    "/fonts.css": ("fonts.css", "text/css; charset=utf-8"),
     "/thien-ban-logo.png": ("thien-ban-logo.png", "image/png"),
     "/favicon.ico": ("favicon.ico", "image/x-icon"),
+    "/thien-ban-night.webp": ("thien-ban-night.webp", "image/webp"),
+    "/thien-ban-night-mobile.webp": ("thien-ban-night-mobile.webp", "image/webp"),
 }
+for family, styles in (("inter", ("normal",)), ("playfair-display", ("normal", "italic"))):
+    for subset in ("latin", "vietnamese"):
+        for style in styles:
+            font = f"{family}-{subset}-wght-{style}.woff2"
+            ASSETS[f"/{font}"] = (font, "font/woff2")
 JSON_TYPE = "application/json; charset=utf-8"
 MAX_BODY = 4096
 

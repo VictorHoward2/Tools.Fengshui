@@ -16,6 +16,9 @@ const annualSummary = document.querySelector("#annual-summary");
 const expandButton = document.querySelector("#expand-chart");
 const birthPanel = document.querySelector("#birth-panel");
 const workspace = document.querySelector("#lap-la-so");
+const relationToggle = document.querySelector("#relation-toggle");
+const relationKey = document.querySelector("#relation-key");
+const submitLabel = submitButton.querySelector(".submit-label");
 let currentChart;
 let lastBirth;
 let currentIsSample = true;
@@ -64,7 +67,11 @@ function starLabel(star, fullGrade = false) {
 function showPalace(palace, moveFocus = false) {
   selectedPalaceId = palace.id;
   for (const button of chart.querySelectorAll(".palace")) {
-    button.setAttribute("aria-pressed", String(Number(button.dataset.id) === palace.id));
+    const distance = (Number(button.dataset.id) - palace.id + 12) % 12;
+    button.setAttribute("aria-pressed", String(distance === 0));
+    if (distance === 4 || distance === 8) button.dataset.relation = "trine";
+    else if (distance === 6) button.dataset.relation = "opposite";
+    else delete button.dataset.relation;
   }
   const reading = element("div", "reading");
   const top = element("div", "detail-header");
@@ -131,6 +138,7 @@ function createPalace(palace, index) {
   const gridPosition = palaceSlots[index] - 1;
   button.style.gridRow = Math.floor(gridPosition / 4) + 1;
   button.style.gridColumn = gridPosition % 4 + 1;
+  button.style.setProperty("--enter-order", index + 1);
   button.dataset.id = palace.id;
   button.setAttribute("aria-label", `Xem cung ${palace.name} tại ${palace.canChi || palace.branch}`);
   button.setAttribute("aria-controls", "palace-details");
@@ -217,10 +225,16 @@ function render(record, isSample, preserveSelection = false) {
 }
 
 async function requestChart(data, isSample, updatingYear = false) {
+  if (submitButton.disabled) return false;
   const notice = updatingYear ? yearError : errorMessage;
+  const isPersonalRequest = !isSample && !updatingYear;
   notice.hidden = true;
   submitButton.disabled = true;
   sampleButton.disabled = true;
+  if (isPersonalRequest) {
+    submitLabel.textContent = "Đang lập lá số…";
+    submitButton.classList.add("is-loading");
+  }
   yearForm.querySelector("button").disabled = true;
   chart.setAttribute("aria-busy", "true");
   try {
@@ -249,6 +263,8 @@ async function requestChart(data, isSample, updatingYear = false) {
     submitButton.disabled = false;
     sampleButton.disabled = false;
     yearForm.querySelector("button").disabled = false;
+    submitLabel.textContent = "Lập lá số";
+    submitButton.classList.remove("is-loading");
   }
 }
 
@@ -297,6 +313,19 @@ function setExpanded(expanded) {
 }
 expandButton.addEventListener("click", () => setExpanded(!birthPanel.hidden));
 document.querySelector("#birth-link").addEventListener("click", () => setExpanded(false));
+document.querySelector("#hero-start").addEventListener("click", () => setExpanded(false));
+document.querySelector("#hero-sample").addEventListener("click", async (event) => {
+  event.preventDefault();
+  if (!currentIsSample || !currentChart) await requestChart(sample, true);
+  document.querySelector("#result-title").focus({ preventScroll: true });
+  document.querySelector(".results").scrollIntoView({ block: "start" });
+});
+relationToggle.addEventListener("click", () => {
+  const enabled = relationToggle.getAttribute("aria-pressed") !== "true";
+  relationToggle.setAttribute("aria-pressed", String(enabled));
+  chart.dataset.highlightRelations = String(enabled);
+  relationKey.hidden = !enabled;
+});
 document.querySelector("#guide-link").addEventListener("click", () => {
   document.querySelector("#huong-dan").open = true;
 });

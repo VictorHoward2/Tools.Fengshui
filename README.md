@@ -4,6 +4,8 @@ Thiên Bàn là web lập lá số Tử Vi Đẩu Số tiếng Việt. Nhập ng
 
 Nút **Đọc luận giải** mở phần tổng quan Mệnh–Thân, Tài–Quan–Di, luận từng cung và phần theo năm xem. Nội dung được tổng hợp trên máy chủ từ các sao đã an, độ sáng của sao, tam hợp, xung chiếu, Tuần, Triệt, đại hạn và tiểu hạn. Có thể in toàn bộ phần luận giải riêng. API trả nội dung khi gửi thêm `"includeReading": true`.
 
+Nút **Cung chiếu** tô dấu hai cung tam hợp và cung xung chiếu của cung đang chọn. Nút **Hiệu ứng** lưu tùy chọn chuyển động trong trình duyệt và mặc định theo cài đặt giảm chuyển động của hệ điều hành.
+
 ## Chạy trên máy
 
 Cần Python 3.10 trở lên. Ứng dụng dùng thư viện chuẩn của Python.
@@ -44,3 +46,4 @@ Waitress nghe ở `127.0.0.1:8790`. Bộ định tuyến dùng chung trong `Tool
 - [doanguyen/lasotuvi](https://github.com/doanguyen/lasotuvi/tree/ace8379a3ea033674e8a9096f5b98a9e2041eace) cung cấp lõi an sao Python, được lưu cùng [giấy phép MIT](lasotuvi/LICENSE). Bản nhúng sao chép đối tượng sao trước khi gán đặc tính để tránh dùng chung trạng thái giữa các lá số và sửa bốn phép so sánh số nguyên.
 - [Thuật toán tính âm lịch của Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/calrules.html) là tài liệu tham khảo cho phần chuyển đổi lịch.
 - [Sao lưu theo năm, Tử Vi Đẩu Số Toàn Thư](https://tuvidausotoanthu.vn/toan-thu/hoc/sao-luu-nam) là tài liệu đối chiếu vị trí sao lưu. Thiên Bàn dùng cùng bảng Tứ Hóa Thiên Lương của thư viện gốc cho cả năm sinh lẫn năm xem.
+- Phông [Inter](static/inter-OFL.txt) và [Playfair Display](static/playfair-display-OFL.txt) được lưu cùng giấy phép SIL Open Font License. Nền núi đá vôi ban đêm được tạo bằng ImageGen và xuất WebP theo kích thước màn hình.
