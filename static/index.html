@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#122d29">
   <meta name="description" content="Lập lá số Tử Vi Đẩu Số theo ngày giờ sinh và khám phá 12 cung.">
   <title>Thiên Bàn · Lập lá số Tử Vi</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/style.css?v=2">
+  <script src="/app.js?v=2" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✦</span><span>Thiên Bàn</span></a>
       <nav aria-label="Điều hướng chính">
-        <a href="#lap-la-so" aria-current="page">Lập lá số</a>
+        <a href="#lap-la-so" id="birth-link" aria-current="page">Lập lá số</a>
         <a href="#huong-dan" id="guide-link">Hướng dẫn</a>
       </nav>
     </div>
@@ -34,7 +34,7 @@
     </section>
 
     <div class="workspace" id="lap-la-so">
-      <section class="panel inputs" aria-labelledby="birth-title">
+      <section class="panel inputs" id="birth-panel" aria-labelledby="birth-title">
         <h2 id="birth-title">Thông tin sinh</h2>
         <p class="subtext">Nhập ngày giờ sinh để lập lá số.</p>
         <form id="birth-form">
@@ -77,11 +77,34 @@
             <h2 id="result-title">Lá số Tử Vi</h2>
             <p id="result-subtitle" class="subtext" role="status">Đang tải lá số mẫu…</p>
           </div>
-          <button type="button" class="secondary" id="print" hidden>In lá số</button>
+          <div class="result-actions">
+            <button type="button" class="secondary" id="expand-chart" aria-controls="birth-panel" aria-expanded="true" hidden>Mở rộng lá số</button>
+            <button type="button" class="secondary" id="print" hidden>In lá số</button>
+          </div>
         </div>
-        <div class="chart" id="chart" hidden></div>
-        <div id="palace-details" class="palace-details" tabindex="-1" hidden></div>
-        <div class="chart-legend" id="chart-legend" hidden><span><i class="legend-dot main-dot"></i> Chính tinh</span><span><i class="legend-dot other-dot"></i> Phụ tinh</span><span>M Miếu · V Vượng · Đ Đắc · B Bình · H Hãm</span></div>
+        <div class="chart-toolbar" id="chart-toolbar" hidden>
+          <div class="chart-views" role="group" aria-label="Nội dung lá số">
+            <button type="button" class="view-button" id="natal-view" aria-pressed="true">Lá số gốc</button>
+            <button type="button" class="view-button" id="annual-view" aria-pressed="false">Sao lưu theo năm</button>
+          </div>
+          <form id="year-form" hidden>
+            <label for="view-year">Năm âm lịch</label>
+            <input type="number" id="view-year" name="year" min="1900" max="2099" step="1" required>
+            <button type="submit" class="secondary">Xem</button>
+          </form>
+          <p id="annual-summary" class="subtext" role="status" hidden></p>
+          <p class="error" id="year-error" role="alert" hidden></p>
+        </div>
+        <div class="chart-legend" id="chart-legend" hidden>
+          <div class="element-key" aria-label="Ngũ hành của sao">
+            <span class="star-name" data-element="K">Kim</span><span class="star-name" data-element="M">Mộc</span>
+            <span class="star-name" data-element="T">Thủy</span><span class="star-name" data-element="H">Hỏa</span>
+            <span class="star-name" data-element="O">Thổ</span>
+          </div>
+          <span>M Miếu · V Vượng · Đ Đắc · B Bình · H Hãm</span>
+        </div>
+        <div class="chart" id="chart" tabindex="-1" hidden></div>
+        <section id="palace-details" class="palace-details" tabindex="-1" aria-labelledby="palace-heading" hidden></section>
       </section>
     </div>
 
@@ -90,7 +113,8 @@
       <div class="guide-copy">
         <p><strong>Ngày và giờ sinh.</strong> Có thể nhập ngày dương hoặc ngày âm. Khi nhập ngày âm thuộc tháng nhuận, đánh dấu ô Tháng nhuận. Bản này tính theo giờ Việt Nam (UTC+7). Giờ Tý bắt đầu lúc 23:00 và phép lập lá số giữ ngày bạn đã nhập.</p>
         <p><strong>Tháng nhuận.</strong> Lá số dùng cùng số tháng để an sao theo quy tắc của thư viện gốc, đồng thời ghi rõ tháng nhuận trong phần ngày âm lịch.</p>
-        <p><strong>Thiên bàn và 12 cung.</strong> Ô giữa tóm tắt ngày sinh, Can Chi, bản mệnh và Cục. Chọn một cung để xem danh sách sao, vòng Tràng Sinh, đại hạn và chủ đề của cung đó.</p>
+        <p><strong>Thiên bàn và 12 cung.</strong> Ô giữa ghi Can Chi năm, tháng, ngày, giờ, chủ Mệnh, chủ Thân và quan hệ Mệnh–Cục. Mỗi cung hiển thị chính tinh và phụ tinh, với chấm màu chỉ ngũ hành. Chọn một cung để xem chi tiết.</p>
+        <p><strong>Sao lưu theo năm.</strong> Chọn năm âm lịch muốn xem. Thiên Bàn đánh dấu cung tiểu hạn và in riêng 9 sao lưu cùng 4 sao Lưu Tứ Hóa. Tuổi mụ được tính từ năm sinh âm lịch.</p>
       </div>
     </details>
     <noscript>Hãy bật JavaScript để lập và xem lá số.</noscript>

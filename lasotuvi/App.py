@@ -33,6 +33,33 @@ from lasotuvi.Sao import (saoAnQuang, saoBachHo, saoBacSy, saoBatToa, saoBenh,
                  saoVanXuong, saoVuKhuc)
 
 
+def viTriTuHoa(diaBan, canNam):
+    # Mỗi hàng theo thứ tự Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ.
+    saoTheoCan = (
+        (saoLiemTrinh, saoPhaQuan, saoVuKhuc, saoThaiDuong),
+        (saoThienCo, saoThienLuong, saoTuVi, saoThaiAm),
+        (saoThienDong, saoThienCo, saoVanXuong, saoLiemTrinh),
+        (saoThaiAm, saoThienDong, saoThienCo, saoCuMon),
+        (saoThamLang, saoThaiAm, saoHuuBat, saoThienCo),
+        (saoVuKhuc, saoThamLang, saoThienLuong, saoVanKhuc),
+        (saoThaiDuong, saoVuKhuc, saoThienDong, saoThaiAm),
+        (saoCuMon, saoThaiDuong, saoVanKhuc, saoVanXuong),
+        (saoThienLuong, saoTuVi, saoThienPhu, saoVuKhuc),
+        (saoPhaQuan, saoCuMon, saoThaiAm, saoThamLang),
+    )
+    viTriSao = {
+        sao["saoID"]: cung.cungSo
+        for cung in diaBan.thapNhiCung
+        for sao in cung.cungSao
+    }
+    return [
+        (viTriSao[saoGoc.saoID], saoHoa)
+        for saoGoc, saoHoa in zip(
+            saoTheoCan[canNam - 1], (saoHoaLoc, saoHoaQuyen, saoHoaKhoa, saoHoaKy)
+        )
+    ]
+
+
 def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     if duongLich is True:
         nn, tt, nnnn, thangNhuan = \
@@ -395,65 +422,9 @@ def lapDiaBan(diaBan, nn, tt, nnnn, gioSinh, gioiTinh, duongLich, timeZone):
     viTriDauQuan = dichCung(chiNam, -tt + gioSinh)
     diaBan.nhapSao(viTriDauQuan, saoDauQuan)
 
-    #  Tứ Hóa
-    # An theo 10 câu của cụ Thiên Lương trong cuốn
-    # Số tử vi dưới mắt khoa học
-
-    if canNam == 1:
-        viTriHoaLoc = viTriLiemTrinh
-        viTriHoaQuyen = viTriPhaQuan
-        viTriHoaKhoa = viTriVuKhuc
-        viTriHoaKy = vitriThaiDuong
-    elif canNam == 2:
-        viTriHoaLoc = viTriThienCo
-        viTriHoaQuyen = viTriThienLuong
-        viTriHoaKhoa = viTriTuVi
-        viTriHoaKy = viTriThaiAm
-    elif canNam == 3:
-        viTriHoaLoc = viTriThienDong
-        viTriHoaQuyen = viTriThienCo
-        viTriHoaKhoa = viTriVanXuong
-        viTriHoaKy = viTriLiemTrinh
-    elif canNam == 4:
-        viTriHoaLoc = viTriThaiAm
-        viTriHoaQuyen = viTriThienDong
-        viTriHoaKhoa = viTriThienCo
-        viTriHoaKy = viTriCuMon
-    elif canNam == 5:
-        viTriHoaLoc = viTriThamLang
-        viTriHoaQuyen = viTriThaiAm
-        viTriHoaKhoa = viTriHuuBat
-        viTriHoaKy = viTriThienCo
-    elif canNam == 6:
-        viTriHoaLoc = viTriVuKhuc
-        viTriHoaQuyen = viTriThamLang
-        viTriHoaKhoa = viTriThienLuong
-        viTriHoaKy = viTriVanKhuc
-    elif canNam == 7:
-        viTriHoaLoc = vitriThaiDuong
-        viTriHoaQuyen = viTriVuKhuc
-        viTriHoaKhoa = viTriThienDong
-        viTriHoaKy = viTriThaiAm
-    elif canNam == 8:
-        viTriHoaLoc = viTriCuMon
-        viTriHoaQuyen = vitriThaiDuong
-        viTriHoaKhoa = viTriVanKhuc
-        viTriHoaKy = viTriVanXuong
-    elif canNam == 9:
-        viTriHoaLoc = viTriThienLuong
-        viTriHoaQuyen = viTriTuVi
-        viTriHoaKhoa = viTriThienPhu
-        viTriHoaKy = viTriVuKhuc
-    elif canNam == 10:
-        viTriHoaLoc = viTriPhaQuan
-        viTriHoaQuyen = viTriCuMon
-        viTriHoaKhoa = viTriThaiAm
-        viTriHoaKy = viTriThamLang
-
-    diaBan.nhapSao(viTriHoaLoc, saoHoaLoc)
-    diaBan.nhapSao(viTriHoaQuyen, saoHoaQuyen)
-    diaBan.nhapSao(viTriHoaKhoa, saoHoaKhoa)
-    diaBan.nhapSao(viTriHoaKy, saoHoaKy)
+    # Tứ Hóa theo bảng Thiên Lương.
+    for viTri, sao in viTriTuHoa(diaBan, canNam):
+        diaBan.nhapSao(viTri, sao)
 
     #  An Lưu Hà - Thiên Trù
     # Sách cụ Thiên Lương không đề cập đến 2 sao này

@@ -1,6 +1,6 @@
 # Tools.Fengshui
 
-Thiên Bàn là web lập lá số Tử Vi Đẩu Số tiếng Việt. Nhập ngày giờ sinh theo dương lịch hoặc âm lịch để xem thiên bàn, 12 cung, chính tinh, phụ tinh, Tuần, Triệt và đại hạn. Chọn một cung để xem các sao và chủ đề của cung. Nút **In lá số** mở hộp thoại in hoặc lưu PDF của trình duyệt.
+Thiên Bàn là web lập lá số Tử Vi Đẩu Số tiếng Việt. Nhập ngày giờ sinh theo dương lịch hoặc âm lịch để xem thiên bàn, 12 cung, chính tinh, phụ tinh, Tuần, Triệt và đại hạn. Ô thiên bàn hiển thị Can Chi năm, tháng, ngày, giờ, chủ Mệnh, chủ Thân và quan hệ Mệnh–Cục. Chọn **Sao lưu theo năm** để xem 9 sao lưu, Lưu Tứ Hóa, tuổi mụ và cung tiểu hạn. Nút **In lá số** mở hộp thoại in hoặc lưu PDF của trình duyệt.
 
 ## Chạy trên máy
 
@@ -41,3 +41,4 @@ Waitress nghe ở `127.0.0.1:8790`. Bộ định tuyến dùng chung trong `Tool
 
 - [doanguyen/lasotuvi](https://github.com/doanguyen/lasotuvi/tree/ace8379a3ea033674e8a9096f5b98a9e2041eace) cung cấp lõi an sao Python, được lưu cùng [giấy phép MIT](lasotuvi/LICENSE). Bản nhúng sao chép đối tượng sao trước khi gán đặc tính để tránh dùng chung trạng thái giữa các lá số và sửa bốn phép so sánh số nguyên.
 - [Thuật toán tính âm lịch của Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/calrules.html) là tài liệu tham khảo cho phần chuyển đổi lịch.
+- [Sao lưu theo năm, Tử Vi Đẩu Số Toàn Thư](https://tuvidausotoanthu.vn/toan-thu/hoc/sao-luu-nam) là tài liệu đối chiếu vị trí sao lưu. Thiên Bàn dùng cùng bảng Tứ Hóa Thiên Lương của thư viện gốc cho cả năm sinh lẫn năm xem.

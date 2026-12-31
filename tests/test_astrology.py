@@ -5,6 +5,7 @@ from astrology import make_chart
 
 
 EXAMPLE = {"calendar": "solar", "gender": "male", "day": 10, "month": 2, "year": 2024, "time": "23:30"}
+COMPARISON = EXAMPLE | {"day": 10, "month": 6, "year": 2003, "time": "08:00"}
 
 
 class ChartTests(unittest.TestCase):
@@ -42,6 +43,41 @@ class ChartTests(unittest.TestCase):
                 chart = make_chart(EXAMPLE | {"time": time})
                 self.assertEqual(chart["hourBranch"], branch)
                 self.assertEqual(chart["solar"], "10/02/2024")
+
+    def test_birth_pillars_and_chart_summary(self):
+        chart = make_chart(COMPARISON)
+        self.assertEqual(chart["year"], "Quý Mùi")
+        self.assertEqual(chart["birthPillars"], {"month": "Mậu Ngọ", "day": "Giáp Dần", "hour": "Mậu Thìn"})
+        self.assertEqual((chart["lifeLord"], chart["bodyLord"]), ("Vũ Khúc", "Thiên Tướng"))
+        self.assertEqual(chart["elementRelation"], "Cục sinh Mệnh")
+        life_palace = next(palace for palace in chart["palaces"] if palace["id"] == chart["lifeId"])
+        self.assertEqual((life_palace["canChi"], life_palace["polarity"], life_palace["element"]), ("Giáp Dần", "Dương", "Mộc"))
+
+    def test_annual_stars_and_natal_chart_are_independent(self):
+        chart = make_chart(COMPARISON | {"viewYear": 2026})
+        next_year = make_chart(COMPARISON | {"viewYear": 2027})
+        self.assertEqual((chart["annual"]["canChi"], chart["annual"]["age"]), ("Bính Ngọ", 24))
+        self.assertEqual(next_year["annual"]["canChi"], "Đinh Mùi")
+        positions = {
+            star["name"]: palace["branch"]
+            for palace in chart["palaces"]
+            for star in palace["annualStars"]
+        }
+        self.assertEqual(len(positions), 13)
+        self.assertEqual(positions["Lưu Thái Tuế"], "Ngọ")
+        self.assertEqual(positions["Lưu Lộc Tồn"], "Tỵ")
+        self.assertEqual(positions["Lưu Hóa Quyền"], "Tỵ")
+        self.assertEqual(positions["Lưu Hóa Lộc"], "Sửu")
+        self.assertEqual(positions["Lưu Hóa Khoa"], "Ngọ")
+        self.assertEqual(positions["Lưu Hóa Kỵ"], "Tuất")
+        minor_palace = next(palace for palace in chart["palaces"] if palace["minorBranch"] == chart["annual"]["branch"])
+        self.assertEqual(minor_palace["name"], "Phu Thê")
+        self.assertEqual([palace["stars"] for palace in chart["palaces"]], [palace["stars"] for palace in next_year["palaces"]])
+
+    def test_invalid_view_year(self):
+        for value in (2002, 2100, True, "2026"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                make_chart(COMPARISON | {"viewYear": value})
 
     def test_star_grades_are_isolated_between_requests(self):
         inputs = [EXAMPLE | {"time": f"{hour:02}:00"} for hour in range(24)]
