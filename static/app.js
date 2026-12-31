@@ -92,6 +92,9 @@ function showPalace(palace, moveFocus = false) {
     palace.triet && "Triệt",
   ].filter(Boolean).join(" · ");
   reading.append(tags);
+  if (currentChart?.reading) {
+    reading.append(reportLink("Đọc luận giải cung này", readingAnchor(palace.id), "reading-detail-link"));
+  }
 
   const lists = element("div", "star-lists");
   const groups = [
@@ -209,6 +212,7 @@ function render(record, isSample, preserveSelection = false) {
     const minor = record.palaces.find((palace) => palace.minorBranch === year.branch);
     annualSummary.textContent = [`${year.year} · ${year.canChi}`, `${year.age} tuổi mụ`, minor && `Tiểu hạn tại ${minor.name}`].filter(Boolean).join(" · ");
   }
+  renderDetailedReading(record, isSample, preserveSelection);
   subtitle.textContent = isSample ? "Lá số mẫu · Chọn một cung để xem chi tiết" : "Chọn một cung để xem chi tiết";
 }
 
@@ -223,7 +227,7 @@ async function requestChart(data, isSample, updatingYear = false) {
     const response = await fetch("/api/chart", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, includeReading: true }),
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);

@@ -6,6 +6,7 @@ from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
 from astrology import make_chart
+from reading import build_reading
 
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -13,6 +14,9 @@ ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/reading.js": ("reading.js", "text/javascript; charset=utf-8"),
+    "/thien-ban-logo.png": ("thien-ban-logo.png", "image/png"),
+    "/favicon.ico": ("favicon.ico", "image/x-icon"),
 }
 JSON_TYPE = "application/json; charset=utf-8"
 MAX_BODY = 4096
@@ -42,6 +46,8 @@ def chart_request(environ, start_response):
     try:
         body = json.loads(environ["wsgi.input"].read(length))
         chart = make_chart(body)
+        if body.get("includeReading") is True:
+            chart["reading"] = build_reading(chart)
     except (json.JSONDecodeError, UnicodeDecodeError, RecursionError):
         return response(start_response, HTTPStatus.BAD_REQUEST, {"error": "Dữ liệu JSON không hợp lệ."})
     except ValueError as error:

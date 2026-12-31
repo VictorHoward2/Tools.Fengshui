@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122d29">
-  <meta name="description" content="Lập lá số Tử Vi Đẩu Số theo ngày giờ sinh và khám phá 12 cung.">
+  <meta name="description" content="Lập và luận giải lá số Tử Vi Đẩu Số theo ngày giờ sinh, đọc 12 cung và sao lưu theo năm.">
   <title>Thiên Bàn · Lập lá số Tử Vi</title>
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script src="/app.js?v=2" defer></script>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/reading.js?v=3" defer></script>
+  <script src="/app.js?v=3" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✦</span><span>Thiên Bàn</span></a>
+      <a class="brand" href="#top"><img class="brand-icon" src="/thien-ban-logo.png" width="40" height="40" alt=""><span>Thiên Bàn</span></a>
       <nav aria-label="Điều hướng chính">
         <a href="#lap-la-so" id="birth-link" aria-current="page">Lập lá số</a>
+        <a href="#luan-giai" id="reading-nav" hidden>Luận giải</a>
         <a href="#huong-dan" id="guide-link">Hướng dẫn</a>
       </nav>
     </div>
@@ -80,6 +83,7 @@
           <div class="result-actions">
             <button type="button" class="secondary" id="expand-chart" aria-controls="birth-panel" aria-expanded="true" hidden>Mở rộng lá số</button>
             <button type="button" class="secondary" id="print" hidden>In lá số</button>
+            <a href="#luan-giai" class="secondary reading-link" id="open-reading" hidden>Đọc luận giải <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="chart-toolbar" id="chart-toolbar" hidden>
@@ -108,6 +112,24 @@
       </section>
     </div>
 
+    <section class="panel full-reading" id="luan-giai" aria-labelledby="reading-title" hidden>
+      <div class="reading-toolbar">
+        <div>
+          <h2 id="reading-title" tabindex="-1">Luận giải lá số</h2>
+          <p class="subtext" id="reading-subtitle"></p>
+        </div>
+        <button class="secondary" type="button" id="print-reading">In luận giải</button>
+      </div>
+      <p class="reading-note">Nội dung được tổng hợp từ vị trí sao và các cung trên lá số theo Tử Vi Đẩu Số truyền thống, để đọc và tự đối chiếu.</p>
+      <nav class="reading-index" id="reading-index" aria-label="Mục lục luận giải"></nav>
+      <div id="reading-content"></div>
+      <p class="reading-sources">Nguồn đối chiếu:
+        <a href="https://www.tuviglobal.com/static/upload/books/demo/1358902266_trich_tuvi%20Dau%20So_VD_TTL.pdf#page=2">Tử Vi Đẩu Số Tân Biên</a> ·
+        <a href="https://tuvithienco.com/14-chinh-tinh-trong-tu-vi">14 chính tinh</a> ·
+        <a href="https://tuvidausotoanthu.vn/toan-thu/hoc/sao-luu-nam">Cách an sao lưu năm</a>
+      </p>
+    </section>
+
     <details class="guide panel" id="huong-dan">
       <summary>Hướng dẫn đọc lá số</summary>
       <div class="guide-copy">
@@ -115,10 +137,11 @@
         <p><strong>Tháng nhuận.</strong> Lá số dùng cùng số tháng để an sao theo quy tắc của thư viện gốc, đồng thời ghi rõ tháng nhuận trong phần ngày âm lịch.</p>
         <p><strong>Thiên bàn và 12 cung.</strong> Ô giữa ghi Can Chi năm, tháng, ngày, giờ, chủ Mệnh, chủ Thân và quan hệ Mệnh–Cục. Mỗi cung hiển thị chính tinh và phụ tinh, với chấm màu chỉ ngũ hành. Chọn một cung để xem chi tiết.</p>
         <p><strong>Sao lưu theo năm.</strong> Chọn năm âm lịch muốn xem. Thiên Bàn đánh dấu cung tiểu hạn và in riêng 9 sao lưu cùng 4 sao Lưu Tứ Hóa. Tuổi mụ được tính từ năm sinh âm lịch.</p>
+        <p><strong>Luận giải.</strong> Sau khi lập lá số, bấm Đọc luận giải để xem tổng quan, cách đọc từng sao trong 12 cung và phần theo năm đang chọn. Trong bảng chi tiết của mỗi cung có liên kết tới phần luận giải tương ứng.</p>
       </div>
     </details>
     <noscript>Hãy bật JavaScript để lập và xem lá số.</noscript>
   </main>
-  <footer class="shell footer"><a href="#top">✦ &nbsp; Thiên Bàn</a><span>Nội dung tham khảo theo Tử Vi Đẩu Số.</span></footer>
+  <footer class="shell footer"><a href="#top"><img class="footer-icon" src="/thien-ban-logo.png" width="21" height="21" alt=""> Thiên Bàn</a><span>Nội dung tham khảo theo Tử Vi Đẩu Số.</span></footer>
 </body>
 </html>

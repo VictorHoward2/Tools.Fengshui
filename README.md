@@ -2,6 +2,8 @@
 
 Thiên Bàn là web lập lá số Tử Vi Đẩu Số tiếng Việt. Nhập ngày giờ sinh theo dương lịch hoặc âm lịch để xem thiên bàn, 12 cung, chính tinh, phụ tinh, Tuần, Triệt và đại hạn. Ô thiên bàn hiển thị Can Chi năm, tháng, ngày, giờ, chủ Mệnh, chủ Thân và quan hệ Mệnh–Cục. Chọn **Sao lưu theo năm** để xem 9 sao lưu, Lưu Tứ Hóa, tuổi mụ và cung tiểu hạn. Nút **In lá số** mở hộp thoại in hoặc lưu PDF của trình duyệt.
 
+Nút **Đọc luận giải** mở phần tổng quan Mệnh–Thân, Tài–Quan–Di, luận từng cung và phần theo năm xem. Nội dung được tổng hợp trên máy chủ từ các sao đã an, độ sáng của sao, tam hợp, xung chiếu, Tuần, Triệt, đại hạn và tiểu hạn. Có thể in toàn bộ phần luận giải riêng. API trả nội dung khi gửi thêm `"includeReading": true`.
+
 ## Chạy trên máy
 
 Cần Python 3.10 trở lên. Ứng dụng dùng thư viện chuẩn của Python.

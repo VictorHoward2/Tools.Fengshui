@@ -54,7 +54,9 @@ def annual_chart(board, year, birth_year):
     ]
     stars_by_palace = {index: [] for index in PALACE_ORDER}
     for position, star in placements:
-        stars_by_palace[position].append({"name": f"Lưu {star.saoTen.title()}", "element": star.saoNguHanh})
+        stars_by_palace[position].append({
+            "id": star.saoID, "name": f"Lưu {star.saoTen.title()}", "element": star.saoNguHanh,
+        })
     return {
         "year": year, "canChi": can_chi(stem, branch), "age": year - birth_year + 1,
         "branch": BRANCHES[branch - 1],
@@ -87,6 +89,7 @@ def parse_birth_dates(data, calendar):
 
 def star_data(star):
     return {
+        "id": star["saoID"],
         "name": star["saoTen"].title(),
         "grade": star["saoDacTinh"],
         "main": star["saoLoai"] == 1,
