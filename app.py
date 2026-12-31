@@ -18,6 +18,7 @@ ASSETS = {
     "/visual.js": ("visual.js", "text/javascript; charset=utf-8"),
     "/fonts.css": ("fonts.css", "text/css; charset=utf-8"),
     "/thien-ban-logo.png": ("thien-ban-logo.png", "image/png"),
+    "/thien-ban-tab-v2.png": ("thien-ban-tab-v2.png", "image/png"),
     "/favicon.ico": ("favicon.ico", "image/x-icon"),
     "/thien-ban-night.webp": ("thien-ban-night.webp", "image/webp"),
     "/thien-ban-night-mobile.webp": ("thien-ban-night-mobile.webp", "image/webp"),
