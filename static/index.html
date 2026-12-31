@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122d29">
+  <meta name="description" content="Lập lá số Tử Vi Đẩu Số theo ngày giờ sinh và khám phá 12 cung.">
+  <title>Thiên Bàn · Lập lá số Tử Vi</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">✦</span><span>Thiên Bàn</span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#lap-la-so" aria-current="page">Lập lá số</a>
+        <a href="#huong-dan" id="guide-link">Hướng dẫn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✧</span> TỬ VI ĐẨU SỐ</p>
+        <h1 id="title">Lập lá số <em>Tử Vi</em></h1>
+        <p>Xem 12 cung, vị trí các sao và bản mệnh theo ngày giờ sinh của bạn.</p>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-ticks"></div><div class="orbit-lines"></div><div class="orbit-center">✧</div>
+        <span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><span class="star s4">✧</span>
+      </div>
+    </section>
+
+    <div class="workspace" id="lap-la-so">
+      <section class="panel inputs" aria-labelledby="birth-title">
+        <h2 id="birth-title">Thông tin sinh</h2>
+        <p class="subtext">Nhập ngày giờ sinh để lập lá số.</p>
+        <form id="birth-form">
+          <label for="name">Họ và tên <span class="optional">Không bắt buộc</span></label>
+          <input id="name" name="name" placeholder="Nhập họ và tên" maxlength="80" autocomplete="name">
+          <fieldset>
+            <legend>Loại lịch</legend>
+            <div class="segments">
+              <label><input type="radio" name="calendar" value="solar" checked><span>Dương lịch</span></label>
+              <label><input type="radio" name="calendar" value="lunar"><span>Âm lịch</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Ngày sinh</legend>
+            <div class="date-fields">
+              <input type="number" name="day" min="1" max="31" placeholder="Ngày" aria-label="Ngày sinh" required>
+              <input type="number" name="month" min="1" max="12" placeholder="Tháng" aria-label="Tháng sinh" required>
+              <input type="number" name="year" min="1900" max="2099" placeholder="Năm" aria-label="Năm sinh" required>
+            </div>
+            <label id="leap-field" class="checkbox" hidden><input name="leap" type="checkbox" disabled> Tháng nhuận</label>
+          </fieldset>
+          <label for="time">Giờ sinh <span class="optional">UTC+7</span></label>
+          <input type="time" id="time" name="time" required>
+          <fieldset>
+            <legend>Giới tính dùng để an sao</legend>
+            <div class="segments">
+              <label><input type="radio" name="gender" value="male" required><span>Nam</span></label>
+              <label><input type="radio" name="gender" value="female" required><span>Nữ</span></label>
+            </div>
+          </fieldset>
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <button class="primary" type="submit"><span aria-hidden="true">✦</span> Lập lá số <span aria-hidden="true" class="arrow">→</span></button>
+          <button class="text-button" type="button" id="sample">Xem lá số mẫu</button>
+        </form>
+      </section>
+
+      <section class="panel results" aria-labelledby="result-title">
+        <div class="result-header">
+          <div>
+            <h2 id="result-title">Lá số Tử Vi</h2>
+            <p id="result-subtitle" class="subtext" role="status">Đang tải lá số mẫu…</p>
+          </div>
+          <button type="button" class="secondary" id="print" hidden>In lá số</button>
+        </div>
+        <div class="chart" id="chart" hidden></div>
+        <div id="palace-details" class="palace-details" tabindex="-1" hidden></div>
+        <div class="chart-legend" id="chart-legend" hidden><span><i class="legend-dot main-dot"></i> Chính tinh</span><span><i class="legend-dot other-dot"></i> Phụ tinh</span><span>M Miếu · V Vượng · Đ Đắc · B Bình · H Hãm</span></div>
+      </section>
+    </div>
+
+    <details class="guide panel" id="huong-dan">
+      <summary>Hướng dẫn đọc lá số</summary>
+      <div class="guide-copy">
+        <p><strong>Ngày và giờ sinh.</strong> Có thể nhập ngày dương hoặc ngày âm. Khi nhập ngày âm thuộc tháng nhuận, đánh dấu ô Tháng nhuận. Bản này tính theo giờ Việt Nam (UTC+7). Giờ Tý bắt đầu lúc 23:00 và phép lập lá số giữ ngày bạn đã nhập.</p>
+        <p><strong>Tháng nhuận.</strong> Lá số dùng cùng số tháng để an sao theo quy tắc của thư viện gốc, đồng thời ghi rõ tháng nhuận trong phần ngày âm lịch.</p>
+        <p><strong>Thiên bàn và 12 cung.</strong> Ô giữa tóm tắt ngày sinh, Can Chi, bản mệnh và Cục. Chọn một cung để xem danh sách sao, vòng Tràng Sinh, đại hạn và chủ đề của cung đó.</p>
+      </div>
+    </details>
+    <noscript>Hãy bật JavaScript để lập và xem lá số.</noscript>
+  </main>
+  <footer class="shell footer"><a href="#top">✦ &nbsp; Thiên Bàn</a><span>Nội dung tham khảo theo Tử Vi Đẩu Số.</span></footer>
+</body>
+</html>
